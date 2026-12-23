@@ -5,3 +5,5 @@ numpy
 python-dotenv
 streamlit
 pandas
+ipykernel
+nbconvert
