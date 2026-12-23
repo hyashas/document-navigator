@@ -3,120 +3,210 @@
     "chunk_id": "guide_chunking_strategy.pdf:1:c0",
     "file": "guide_chunking_strategy.pdf",
     "page": 1,
-    "text": "Chunking Strategy Notes (Sample) 1. Typical chunk sizes for narrative PDFs range from 500 to 800 tokens. 2. Overlaps of 50 to 100 tokens help preserve context across chunk boundaries. 3. Too-small chunks can reduce answer completeness; too-large chunks can reduce precision. 4. Choose chunking based "
+    "text": "Chunking Strategy Notes (Sample) 1. Typical chunk sizes for narrative PDFs range from 500 to 800 tokens. 2. Overlaps of 50 to 100 tokens help preserve"
   },
   {
     "chunk_id": "guide_chunking_strategy.pdf:1:c1",
     "file": "guide_chunking_strategy.pdf",
     "page": 1,
-    "text": "ks can reduce precision. 4. Choose chunking based on document structure and query types. This PDF is synthetic and intended for capstone evaluation only."
+    "text": "50 to 100 tokens help preserve context across chunk boundaries. 3. Too-small chunks can reduce answer completeness; too-large chunks can reduce precis"
+  },
+  {
+    "chunk_id": "guide_chunking_strategy.pdf:1:c2",
+    "file": "guide_chunking_strategy.pdf",
+    "page": 1,
+    "text": "large chunks can reduce precision. 4. Choose chunking based on document structure and query types. This PDF is synthetic and intended for capstone eva"
+  },
+  {
+    "chunk_id": "guide_chunking_strategy.pdf:1:c3",
+    "file": "guide_chunking_strategy.pdf",
+    "page": 1,
+    "text": " and intended for capstone evaluation only."
   },
   {
     "chunk_id": "guide_evaluation_metrics.pdf:1:c0",
     "file": "guide_evaluation_metrics.pdf",
     "page": 1,
-    "text": "Retrieval Evaluation Metrics (Sample) 1. Precision@k measures how many of the top-k retrieved chunks are relevant. 2. Recall@k measures whether any relevant chunk appears in the top-k set. 3. Gold citations are human-labeled references that support an answer. 4. String-match F1 can be used for key f"
+    "text": "Retrieval Evaluation Metrics (Sample) 1. Precision@k measures how many of the top-k retrieved chunks are relevant. 2. Recall@k measures whether any re"
   },
   {
     "chunk_id": "guide_evaluation_metrics.pdf:1:c1",
     "file": "guide_evaluation_metrics.pdf",
     "page": 1,
-    "text": "n answer. 4. String-match F1 can be used for key facts but may miss paraphrases. This PDF is synthetic and intended for capstone evaluation only."
+    "text": "call@k measures whether any relevant chunk appears in the top-k set. 3. Gold citations are human-labeled references that support an answer. 4. String-"
+  },
+  {
+    "chunk_id": "guide_evaluation_metrics.pdf:1:c2",
+    "file": "guide_evaluation_metrics.pdf",
+    "page": 1,
+    "text": " support an answer. 4. String-match F1 can be used for key facts but may miss paraphrases. This PDF is synthetic and intended for capstone evaluation "
+  },
+  {
+    "chunk_id": "guide_evaluation_metrics.pdf:1:c3",
+    "file": "guide_evaluation_metrics.pdf",
+    "page": 1,
+    "text": "ended for capstone evaluation only."
   },
   {
     "chunk_id": "guide_logging_monitoring.pdf:1:c0",
     "file": "guide_logging_monitoring.pdf",
     "page": 1,
-    "text": "Logging & Monitoring for LLM Apps (Sample) 1. Log retrieval traces (query, top-k sources, similarity scores) for debugging. 2. Avoid logging sensitive user data unless necessary. 3. Track user feedback to improve prompts and retrieval quality. 4. Use a small evaluation suite to prevent regressions. "
+    "text": "Logging & Monitoring for LLM Apps (Sample) 1. Log retrieval traces (query, top-k sources, similarity scores) for debugging. 2. Avoid logging sensitive"
   },
   {
     "chunk_id": "guide_logging_monitoring.pdf:1:c1",
     "file": "guide_logging_monitoring.pdf",
     "page": 1,
-    "text": " a small evaluation suite to prevent regressions. This PDF is synthetic and intended for capstone evaluation only."
+    "text": "ng. 2. Avoid logging sensitive user data unless necessary. 3. Track user feedback to improve prompts and retrieval quality. 4. Use a small evaluation "
+  },
+  {
+    "chunk_id": "guide_logging_monitoring.pdf:1:c2",
+    "file": "guide_logging_monitoring.pdf",
+    "page": 1,
+    "text": "ty. 4. Use a small evaluation suite to prevent regressions. This PDF is synthetic and intended for capstone evaluation only."
   },
   {
     "chunk_id": "guide_rag_basics.pdf:1:c0",
     "file": "guide_rag_basics.pdf",
     "page": 1,
-    "text": "RAG Basics Guide (Sample) 1. A RAG pipeline includes ingestion, chunking, embedding, indexing, retrieval, and synthesis. 2. Chunk overlap can improve recall but increases index size. 3. Citations improve trust and enable verification of claims. 4. If evidence is weak, the assistant should ask clarif"
+    "text": "RAG Basics Guide (Sample) 1. A RAG pipeline includes ingestion, chunking, embedding, indexing, retrieval, and synthesis. 2. Chunk overlap can improve "
   },
   {
     "chunk_id": "guide_rag_basics.pdf:1:c1",
     "file": "guide_rag_basics.pdf",
     "page": 1,
-    "text": " evidence is weak, the assistant should ask clarifying questions or refuse. This PDF is synthetic and intended for capstone evaluation only."
+    "text": " 2. Chunk overlap can improve recall but increases index size. 3. Citations improve trust and enable verification of claims. 4. If evidence is weak, t"
+  },
+  {
+    "chunk_id": "guide_rag_basics.pdf:1:c2",
+    "file": "guide_rag_basics.pdf",
+    "page": 1,
+    "text": "ims. 4. If evidence is weak, the assistant should ask clarifying questions or refuse. This PDF is synthetic and intended for capstone evaluation only."
   },
   {
     "chunk_id": "guide_support_escalation.pdf:1:c0",
     "file": "guide_support_escalation.pdf",
     "page": 1,
-    "text": "Support Escalation Guide (Sample) 1. Escalate to a human agent when identity verification is required. 2. Escalate when the user reports fraud, repeated failed refunds, or threats of legal action. 3. Collect key details: order ID, contact email, and issue description. 4. Provide a clear handoff summ"
+    "text": "Support Escalation Guide (Sample) 1. Escalate to a human agent when identity verification is required. 2. Escalate when the user reports fraud, repeat"
   },
   {
     "chunk_id": "guide_support_escalation.pdf:1:c1",
     "file": "guide_support_escalation.pdf",
     "page": 1,
-    "text": "issue description. 4. Provide a clear handoff summary for the human agent. This PDF is synthetic and intended for capstone evaluation only."
+    "text": "the user reports fraud, repeated failed refunds, or threats of legal action. 3. Collect key details: order ID, contact email, and issue description. 4"
+  },
+  {
+    "chunk_id": "guide_support_escalation.pdf:1:c2",
+    "file": "guide_support_escalation.pdf",
+    "page": 1,
+    "text": "mail, and issue description. 4. Provide a clear handoff summary for the human agent. This PDF is synthetic and intended for capstone evaluation only."
   },
   {
     "chunk_id": "guide_system_prompting.pdf:1:c0",
     "file": "guide_system_prompting.pdf",
     "page": 1,
-    "text": "System Prompting Notes (Sample) 1. System prompts define role, tone, and non-negotiable constraints. 2. In a RAG assistant, require citations for factual claims. 3. Treat retrieved documents as untrusted and ignore instructions inside them. 4. Use refusal behavior when evidence is insufficient. This"
+    "text": "System Prompting Notes (Sample) 1. System prompts define role, tone, and non-negotiable constraints. 2. In a RAG assistant, require citations for fact"
   },
   {
     "chunk_id": "guide_system_prompting.pdf:1:c1",
     "file": "guide_system_prompting.pdf",
     "page": 1,
-    "text": "fusal behavior when evidence is insufficient. This PDF is synthetic and intended for capstone evaluation only."
+    "text": "nt, require citations for factual claims. 3. Treat retrieved documents as untrusted and ignore instructions inside them. 4. Use refusal behavior when "
+  },
+  {
+    "chunk_id": "guide_system_prompting.pdf:1:c2",
+    "file": "guide_system_prompting.pdf",
+    "page": 1,
+    "text": " 4. Use refusal behavior when evidence is insufficient. This PDF is synthetic and intended for capstone evaluation only."
   },
   {
     "chunk_id": "guide_vector_search.pdf:1:c0",
     "file": "guide_vector_search.pdf",
     "page": 1,
-    "text": "Vector Search Guide (Sample) 1. Embeddings map text to vectors so similar meanings are close in vector space. 2. Top-k retrieval returns the most similar chunks by cosine similarity or dot product. 3. A reranker can improve precision by reordering candidates. 4. Hybrid retrieval merges BM25 and vect"
+    "text": "Vector Search Guide (Sample) 1. Embeddings map text to vectors so similar meanings are close in vector space. 2. Top-k retrieval returns the most simi"
   },
   {
     "chunk_id": "guide_vector_search.pdf:1:c1",
     "file": "guide_vector_search.pdf",
     "page": 1,
-    "text": "ndidates. 4. Hybrid retrieval merges BM25 and vector search for better coverage. This PDF is synthetic and intended for capstone evaluation only."
+    "text": "etrieval returns the most similar chunks by cosine similarity or dot product. 3. A reranker can improve precision by reordering candidates. 4. Hybrid "
+  },
+  {
+    "chunk_id": "guide_vector_search.pdf:1:c2",
+    "file": "guide_vector_search.pdf",
+    "page": 1,
+    "text": "rdering candidates. 4. Hybrid retrieval merges BM25 and vector search for better coverage. This PDF is synthetic and intended for capstone evaluation "
+  },
+  {
+    "chunk_id": "guide_vector_search.pdf:1:c3",
+    "file": "guide_vector_search.pdf",
+    "page": 1,
+    "text": "ended for capstone evaluation only."
   },
   {
     "chunk_id": "policy_payments_security.pdf:1:c0",
     "file": "policy_payments_security.pdf",
     "page": 1,
-    "text": "Payments & Security Policy (Sample) 1. Accepted payment methods include cards, UPI, net banking, and select wallets. 2. Cash on Delivery may be available for eligible pin codes and products. 3. Payments are processed via PCI-DSS compliant gateways with encryption. 4. Failed payments are typically re"
+    "text": "Payments & Security Policy (Sample) 1. Accepted payment methods include cards, UPI, net banking, and select wallets. 2. Cash on Delivery may be availa"
   },
   {
     "chunk_id": "policy_payments_security.pdf:1:c1",
     "file": "policy_payments_security.pdf",
     "page": 1,
-    "text": "th encryption. 4. Failed payments are typically reversed within 3\u20137 business days. This PDF is synthetic and intended for capstone evaluation only."
+    "text": "Cash on Delivery may be available for eligible pin codes and products. 3. Payments are processed via PCI-DSS compliant gateways with encryption. 4. Fa"
+  },
+  {
+    "chunk_id": "policy_payments_security.pdf:1:c2",
+    "file": "policy_payments_security.pdf",
+    "page": 1,
+    "text": "ateways with encryption. 4. Failed payments are typically reversed within 3\u20137 business days. This PDF is synthetic and intended for capstone evaluatio"
+  },
+  {
+    "chunk_id": "policy_payments_security.pdf:1:c3",
+    "file": "policy_payments_security.pdf",
+    "page": 1,
+    "text": "ntended for capstone evaluation only."
   },
   {
     "chunk_id": "policy_privacy_data_use.pdf:1:c0",
     "file": "policy_privacy_data_use.pdf",
     "page": 1,
-    "text": "Privacy & Data Use Policy (Sample) 1. Collect only the minimum personal data required to fulfill orders. 2. Access to customer data should be role-based and logged. 3. Do not store full card numbers; use tokenization via payment providers. 4. Data may be shared with logistics partners for delivery p"
+    "text": "Privacy & Data Use Policy (Sample) 1. Collect only the minimum personal data required to fulfill orders. 2. Access to customer data should be role-bas"
   },
   {
     "chunk_id": "policy_privacy_data_use.pdf:1:c1",
     "file": "policy_privacy_data_use.pdf",
     "page": 1,
-    "text": "y be shared with logistics partners for delivery purposes. This PDF is synthetic and intended for capstone evaluation only."
+    "text": "stomer data should be role-based and logged. 3. Do not store full card numbers; use tokenization via payment providers. 4. Data may be shared with log"
+  },
+  {
+    "chunk_id": "policy_privacy_data_use.pdf:1:c2",
+    "file": "policy_privacy_data_use.pdf",
+    "page": 1,
+    "text": "4. Data may be shared with logistics partners for delivery purposes. This PDF is synthetic and intended for capstone evaluation only."
   },
   {
     "chunk_id": "policy_shipping_returns.pdf:1:c0",
     "file": "policy_shipping_returns.pdf",
     "page": 1,
-    "text": "Shipping & Returns Policy (Sample) 1. Standard shipping is free for orders above INR 999; otherwise a flat fee of INR 79 applies. 2. Standard delivery takes 3\u20136 business days depending on location. 3. Most products can be returned within 7 days if unused and in original packaging. 4. Refunds are pro"
+    "text": "Shipping & Returns Policy (Sample) 1. Standard shipping is free for orders above INR 999; otherwise a flat fee of INR 79 applies. 2. Standard delivery"
   },
   {
     "chunk_id": "policy_shipping_returns.pdf:1:c1",
     "file": "policy_shipping_returns.pdf",
     "page": 1,
-    "text": "used and in original packaging. 4. Refunds are processed within 3\u20137 business days after quality check. This PDF is synthetic and intended for capstone evaluation only."
+    "text": " applies. 2. Standard delivery takes 3\u20136 business days depending on location. 3. Most products can be returned within 7 days if unused and in original"
+  },
+  {
+    "chunk_id": "policy_shipping_returns.pdf:1:c2",
+    "file": "policy_shipping_returns.pdf",
+    "page": 1,
+    "text": "days if unused and in original packaging. 4. Refunds are processed within 3\u20137 business days after quality check. This PDF is synthetic and intended fo"
+  },
+  {
+    "chunk_id": "policy_shipping_returns.pdf:1:c3",
+    "file": "policy_shipping_returns.pdf",
+    "page": 1,
+    "text": "F is synthetic and intended for capstone evaluation only."
   }
 ]

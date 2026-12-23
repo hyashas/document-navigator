@@ -20,7 +20,7 @@ def embed_texts(texts):
     return vectors
 
 
-def build_index(chunk_size=300, overlap=50):
+def build_index(chunk_size=150, overlap=30):
     chunks = make_chunks(load_pdfs(), chunk_size, overlap)
     vectors = embed_texts([c["text"] for c in chunks])
 

@@ -55,6 +55,7 @@ def answer_question(question, index, chunks, k=TOP_K, min_score=MIN_SCORE):
         ],
     )
     text = response.choices[0].message.content.strip()
+    text = re.sub(r"(\.pdf:\d+):c\d+\]", r"\1]", text)   # normalise [file.pdf:1:c1] -> [file.pdf:1]
 
     # Citation check: keep only citations that point to chunks we actually retrieved
     retrieved = {f"{r['file']}:{r['page']}" for r in results}
