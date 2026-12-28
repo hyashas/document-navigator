@@ -20,7 +20,9 @@ Built with Python, OpenAI (embeddings + chat), FAISS and Streamlit.
 - **Prompt-injection guard:** the system prompt treats retrieved text as untrusted data
 - **Evaluation:** precision@3/5 and hit@3/5 across three chunk sizes, answer citation and key-phrase
   checks, and a generated report
-- **Demo app:** Streamlit UI with live top-k and threshold sliders
+- **Hybrid retrieval option:** BM25 keyword search + vector search combined with Reciprocal Rank Fusion,
+  evaluated against vector-only retrieval (vector won on this data, so it is the default)
+- **Demo app:** Streamlit UI with a vector/hybrid switch and live top-k and threshold sliders
 
 ## How it works
 
@@ -56,6 +58,7 @@ document-navigator/
 └── src/
     ├── ingest.py             # PDF loading, cleaning, chunking
     ├── index.py              # embeddings, FAISS index build/load, retrieval
+    ├── hybrid.py             # BM25 + vector hybrid retrieval (Reciprocal Rank Fusion)
     ├── answer.py             # grounded answers, citations, refusal
     └── evaluate.py           # evaluation + report generation
 ```
@@ -113,6 +116,12 @@ streamlit run app.py
 Then open the URL it prints (in Codespaces, click **Open in Browser**). The sidebar lets you change
 top-k and the refusal threshold, and rebuild the index.
 
+**Try hybrid retrieval on one question:**
+
+```bash
+python src/hybrid.py
+```
+
 **Ask questions from the terminal:**
 
 ```bash
@@ -135,14 +144,19 @@ jupyter nbconvert --to notebook --execute --inplace notebook.ipynb
 
 Evaluation on 15 questions with gold citations:
 
-| Chunk size / overlap (chars) | precision@3 | precision@5 | hit@3 | hit@5 |
-|---|---|---|---|---|
-| **150 / 30 (used by the app)** | **0.733** | **0.493** | 1.0 | 1.0 |
-| 300 / 50 | 0.489 | 0.333 | 1.0 | 1.0 |
-| 600 / 100 | 0.333 | 0.200 | 1.0 | 1.0 |
+| Chunk size / overlap (chars) | Retrieval | precision@3 | precision@5 | hit@3 | hit@5 |
+|---|---|---|---|---|---|
+| **150 / 30 (used by the app)** | **vector (default)** | **0.733** | **0.493** | 1.0 | 1.0 |
+| 150 / 30 | hybrid | 0.489 | 0.373 | 1.0 | 1.0 |
+| 300 / 50 | vector | 0.489 | 0.333 | 1.0 | 1.0 |
+| 300 / 50 | hybrid | 0.400 | 0.307 | 1.0 | 1.0 |
+| 600 / 100 | vector | 0.333 | 0.200 | 1.0 | 1.0 |
+| 600 / 100 | hybrid | 0.333 | 0.200 | 1.0 | 1.0 |
 
 - The right document was retrieved for **every** question (hit@3 = 1.0).
 - Smaller chunks gave the best precision, so the app was switched from 300/50 to 150/30.
+- Hybrid retrieval (BM25 + vector) lowered precision on this data, so vector-only stays the default; answers were
+  identical for both methods.
 - Answers: **14/15** cite the gold source and contain the gold key phrase; **0** questions were wrongly refused.
 
 See [`retrieval_report.md`](retrieval_report.md) for success and failure examples and what was changed.
@@ -156,13 +170,15 @@ See [`retrieval_report.md`](retrieval_report.md) for success and failure example
 | Character chunks with overlap | Simple and transparent; overlap keeps sentences intact across boundaries |
 | Refusal threshold 0.30 | Relevant questions scored about 0.4-0.65, off-topic ones below 0.2 |
 | Temperature 0 | Repeatable answers for evaluation and demos |
+| Vector over hybrid by default | Questions are paraphrased, so meaning beats keyword overlap on this data |
 
 ## Limitations and next steps
 
 - Some questions are answered by more than one document, but the evaluation set accepts a single gold
   file (see Q09 in the report). Multi-gold labels would make the evaluation fairer.
-- Next: hybrid retrieval (BM25 + vectors), a reranker, chunking by document structure (numbered points),
-  and support for scanned PDFs (OCR).
+- Hybrid retrieval did not help here because the questions are paraphrased and short chunks share common words;
+  a weighted fusion (favouring vectors) or a corpus with exact codes and names may change that.
+- Next: a reranker, chunking by document structure (numbered points), and support for scanned PDFs (OCR).
 
 ## Data
 

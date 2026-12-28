@@ -5,5 +5,8 @@ numpy
 python-dotenv
 streamlit
 pandas
+matplotlib
+tabulate
 ipykernel
 nbconvert
+rank-bm25
