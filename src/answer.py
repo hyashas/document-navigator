@@ -1,10 +1,12 @@
 import os
 import re
 from index import client, load_index, build_index, retrieve
+from hybrid import hybrid_retrieve
 
 CHAT_MODEL = os.getenv("CHAT_MODEL", "gpt-4o-mini")
 MIN_SCORE = 0.30        # below this, evidence is too weak -> refuse
 TOP_K = 5
+RETRIEVAL = "vector"   # "vector" or "hybrid"
 
 SYSTEM_PROMPT = """You are Document Navigator, an assistant that answers ONLY from the provided document excerpts.
 Rules:
@@ -32,9 +34,12 @@ def extract_citations(text):
     return sorted(set(re.findall(r"\[([\w\-.]+\.pdf:\d+)\]", text)))
 
 
-def answer_question(question, index, chunks, k=TOP_K, min_score=MIN_SCORE):
-    results = retrieve(question, index, chunks, k)
-    top_score = results[0]["score"]
+def answer_question(question, index, chunks, k=TOP_K, min_score=MIN_SCORE, method=RETRIEVAL):
+    if method == "hybrid":
+        results = hybrid_retrieve(question, index, chunks, k)
+    else:
+        results = retrieve(question, index, chunks, k)
+    top_score = max(r["score"] for r in results)   # best cosine similarity among retrieved chunks
 
     # Low-confidence handling: don't even ask the LLM if evidence is weak
     if top_score < min_score:
